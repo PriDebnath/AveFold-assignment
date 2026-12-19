@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef2f8; --card: #ffffff; --text: #17243a;
+      --muted: #51627a; --line: #dbe3ee; --accent: #345bc5;
+      --chip: #eaf0ff; --shadow: 0 20px 55px #263b6320;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101725; --card: #1b2638; --text: #edf3ff;
+      --muted: #b4c2d8; --line: #34445e; --accent: #a8beff;
+      --chip: #293b60; --shadow: 0 20px 55px #0005;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .profile {
+      width: min(100%, 420px); overflow: hidden; border-radius: 24px;
+      background: var(--card); box-shadow: var(--shadow); border: 1px solid var(--line);
+    }
+    .banner {
+      height: 112px; position: relative;
+      background: linear-gradient(120deg, #345bc5, #7255bb 65%, #a06fca);
+    }
+    .theme-toggle {
+      position: absolute; top: 16px; right: 16px; border: 1px solid #ffffff80;
+      border-radius: 24px; padding: 8px 14px; background: #182a5c70;
+      color: white; font: inherit; font-size: .85rem; cursor: pointer;
+    }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .content { padding: 0 28px 30px; }
+    .avatar {
+      position: relative; margin-top: -36px; width: 76px; height: 76px;
+      display: grid; place-items: center; border: 4px solid var(--card);
+      border-radius: 50%; background: var(--chip); color: var(--accent);
+      font-size: 1.5rem; font-weight: 700;
+    }
+    h1 { font-size: 1.9rem; letter-spacing: -.04em; margin: 14px 0 2px; }
+    .role { color: var(--muted); margin: 0; }
+    .skills { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 20px; }
+    h2 { font-size: 1rem; margin: 0 0 12px; }
+    ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    li { background: var(--chip); color: var(--accent); border-radius: 20px; padding: 7px 13px; font-size: .9rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="profile" aria-labelledby="profile-name">
+    <div class="banner">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+    <div class="content">
+      <div class="avatar" aria-hidden="true">PD</div>
+      <h1 id="profile-name">Pritam Debnath</h1>
+      <p class="role">Full Stack Engineer</p>
+      <section class="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Technical skills</h2>
+        <ul>
+          <li>ReactJS</li>
+          <li>NodeJS</li>
+          <li>PostgreSQL</li>
+          <li>Docker</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    function setTheme(theme) {
+      const dark = theme === 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      toggle.textContent = dark ? 'Light mode' : 'Dark mode';
+      toggle.setAttribute('aria-pressed', String(dark));
+    }
+    setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    toggle.addEventListener('click', () => {
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
