@@ -5,10 +5,10 @@
 ### 🔴 🖼️ Screenshot
 
 <a href="https://pridebnath.github.io/AveFold-assignment">
-<img height="480" src="assets/app-demo/codex.png" />
+<img height="480" src="assets/codex.png" />
 </a>
 
 
 <a href="https://pridebnath.github.io/AveFold-assignment">
-<img height="480" src="assets/app-demo/image.png" />
+<img height="480" src="assets/image.png" />
 </a>
